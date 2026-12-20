@@ -48,15 +48,16 @@ async function fetchRemote() {
 }
 
 async function loadTable() {
-  table = loadCached();
-  if (table) return;
+  // Always prefer the live table; localStorage is only an offline fallback.
   try {
     table = await fetchRemote();
     try { localStorage.setItem(CACHE_KEY, JSON.stringify(table)); } catch (e) { /* ignore */ }
-  } catch (e) {
-    const res = await otd.api("/lab/model-prices/prices.json");
-    table = await res.json(); // bundled snapshot always ships with the plugin
-  }
+    return;
+  } catch (e) { /* offline: fall through */ }
+  table = loadCached();
+  if (table) return;
+  const res = await otd.api("/lab/model-prices/prices.json");
+  table = await res.json(); // bundled snapshot always ships with the plugin
 }
 
 function fmt(n) {
