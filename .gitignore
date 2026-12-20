@@ -21,3 +21,10 @@ desktop.ini
 # Editors
 .idea/
 .vscode/
+
+# Build output (PyInstaller / plugin zips)
+build/
+dist/
+dist-lab/
+.lab-stage/
+

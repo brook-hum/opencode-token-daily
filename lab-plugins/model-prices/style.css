@@ -1,0 +1,25 @@
+/* model-prices plugin */
+.mp-panel { margin-top: 16px; }
+.mp-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.mp-title { font-weight: 600; font-size: 15px; }
+.mp-date { font-size: 12px; color: var(--outline); }
+.mp-unit { font-size: 12px; color: var(--on-surface-variant); margin-top: 2px; }
+.mp-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+}
+.mp-cell {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border: 1px solid var(--outline-variant);
+  border-radius: 12px;
+  background: var(--surface-container);
+  font-size: 13px;
+}
+.mp-model { font-family: ui-monospace, Consolas, monospace; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mp-price { color: var(--on-surface-variant); white-space: nowrap; font-variant-numeric: tabular-nums; }

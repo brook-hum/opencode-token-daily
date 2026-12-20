@@ -1,15 +1,15 @@
-# OpenCode Token Daily
+﻿# OpenCode Token Daily
 
 > **完全本地的 [OpenCode](https://opencode.ai/) Token 用量统计面板**——统计、存储、展示全部在你的电脑上完成，不联网、不上云。
 
-![version](https://img.shields.io/badge/version-v1.0.1--20270101beta4-orange)
-![status](https://img.shields.io/badge/status-beta4%20preview-yellow)
+![version](https://img.shields.io/badge/version-v1.0.1--20270101-blue)
+![status](https://img.shields.io/badge/status-stable-brightgreen)
 ![license](https://img.shields.io/badge/license-MIT-blue)
 ![python](https://img.shields.io/badge/python-3.x-green)
 ![data](https://img.shields.io/badge/data-100%25%20local-brightgreen)
 ![i18n](https://img.shields.io/badge/i18n-简中%20%7C%20繁中%20%7C%20EN-blueviolet)
 
-> 📌 **当前状态**：`v1.0.1-20270101beta4` 是正式版前的最后一个公测版；正式版 `v1.0.1-20270101` 将提供 **Lite / 标准版 / Ultra** 三个安装包（见下方「版本选择」）。
+> 📌 **当前状态**：`v1.0.1-20270101` 正式版已发布，提供 **Lite / 标准版 / Ultra** 三个安装包（见下方「版本选择」）。
 
 ## ✨ 功能亮点
 
@@ -18,7 +18,8 @@
 - **🎨 Material Design 3**：6 种主题色 × 浅色/深色，主题色动态取色（改一个色，全站图表跟着变）、数字滚动、渐变卡片、流畅动效
 - **🌏 三语界面**：简体中文 / 繁體中文（香港）/ English 随时切换
 - **🖼 本地个性化**：本地头像与用户名（支持中文），只保存在本机
-- **🔔 自动更新检查**：一键检查 GitHub Release，发现新版本直接给下载链接
+- **🔔 自动更新检查**：一键检查 GitHub Release（Ultra 另有 Gitee 镜像源），发现新版本直接给下载链接
+- **🧩 云 OTD 实验室（Ultra）**：应用内插件商店，首发 5 个插件——Gitee 更新源 / 模型价格表 / 数据导出 / 预算警戒线 / 分享卡片，下载即安装、启用需确认
 
 ## 📸 界面预览
 
@@ -26,7 +27,7 @@
 
 ## 📦 版本选择
 
-正式版 `v1.0.1-20270101` 发布时提供三个安装包，按需选择：
+三个安装包按需选择：
 
 | | **Lite** | **标准版** | **Ultra** |
 |---|:---:|:---:|:---:|
@@ -37,7 +38,7 @@
 | 云 OTD 实验室（插件商店） | ❌ | ❌ | ✅ |
 | **适合** | 只想看用量 | **大多数人** | 尝鲜 / 插件玩家 |
 
-> 正式版发布前，可先在 [Releases](https://github.com/brook-hum/opencode-token-daily/releases) 下载 **beta4** 体验完整功能（等同标准版）。
+> 在 [Releases](https://github.com/brook-hum/opencode-token-daily/releases) 下载对应安装包：`OpenCodeTokenDaily-Lite-*.zip` / `-Standard-*.zip` / `-Ultra-*.zip`。
 
 ## 🚀 快速开始
 
@@ -104,10 +105,10 @@ python server.py
 
 ## 🗺 路线图
 
-- ✅ **v1.0.1-20270101beta4**（当前）——最后一个公测版：UI/动画强化、设置页、20 档成就系统
-- 🔜 **v1.0.1-20270101 正式版**——Lite / 标准版 / Ultra 三包发布，Ultra 内置「云 OTD 实验室」MVP
-- 🔜 **云 OTD 实验室**——独立 lab 仓库发布插件，应用内一键下载/启用，详见 [LAB-DESIGN.md](LAB-DESIGN.md)
-- 🔜 更多：后端插件、数据导出、主题扩展……
+- ✅ **v1.0.1-20270101beta4**——最后一个公测版：UI/动画强化、设置页、20 档成就系统
+- ✅ **v1.0.1-20270101 正式版**（当前）——Lite / 标准版 / Ultra 三包发布，Ultra 内置「云 OTD 实验室」MVP
+- ✅ **云 OTD 实验室**——独立仓库 [brook-hum/opencode-token-daily-lab](https://github.com/brook-hum/opencode-token-daily-lab) 首发 5 个插件（Gitee 更新源 / 模型价格表 / 数据导出 / 预算警戒线 / 分享卡片），应用内一键下载、确认后启用，详见 [LAB-DESIGN.md](LAB-DESIGN.md)
+- 🔜 更多：后端插件、主题扩展、实验室 Gitee 镜像……
 
 ## 🤝 贡献
 

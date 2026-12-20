@@ -1,0 +1,16 @@
+{
+  "id": "model-prices",
+  "version": "0.1.0",
+  "name": {
+    "zh-CN": "模型价格表更新",
+    "zh-HK": "模型價格表更新",
+    "en": "Model price table"
+  },
+  "description": {
+    "zh-CN": "在模型页展示各模型牌价（$ / 百万 Token），并从仓库自动拉取最新价格表。",
+    "zh-HK": "在模型頁展示各模型牌價（$ / 百萬 Token），並從倉庫自動拉取最新價格表。",
+    "en": "Shows list prices ($ / M tokens) on the Models page and refreshes the table from the repo."
+  },
+  "type": "frontend",
+  "entry": { "js": "main.js", "css": "style.css" }
+}

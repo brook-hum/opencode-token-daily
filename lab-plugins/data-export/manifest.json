@@ -1,0 +1,16 @@
+{
+  "id": "data-export",
+  "version": "0.1.0",
+  "name": {
+    "zh-CN": "数据导出",
+    "zh-HK": "數據匯出",
+    "en": "Data export"
+  },
+  "description": {
+    "zh-CN": "一键把本地统计导出为 JSON 或 CSV，方便备份、做表格或写周报。",
+    "zh-HK": "一鍵把本地統計匯出為 JSON 或 CSV，方便備份、做表格或寫週報。",
+    "en": "Export your local stats as JSON or CSV — for backups, spreadsheets, or weekly reports."
+  },
+  "type": "frontend",
+  "entry": { "js": "main.js" }
+}

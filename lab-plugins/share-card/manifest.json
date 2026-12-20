@@ -1,0 +1,16 @@
+{
+  "id": "share-card",
+  "version": "0.1.0",
+  "name": {
+    "zh-CN": "分享卡片",
+    "zh-HK": "分享卡片",
+    "en": "Share card"
+  },
+  "description": {
+    "zh-CN": "把你的 Token 之旅绘制成精美卡片，一键导出 PNG，晒出本地统计。",
+    "zh-HK": "把你的 Token 之旅繪製成精美卡片，一鍵匯出 PNG，曬出本地統計。",
+    "en": "Draws your Token journey as a polished card and exports it as a PNG."
+  },
+  "type": "frontend",
+  "entry": { "js": "main.js" }
+}

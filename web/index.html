@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="octd-token" content="__OCTD_TOKEN__">
+<title>OpenCode Token Daily</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="shell">
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M8 3H6a2 2 0 0 0-2 2v4a2 2 0 0 1-2 2 2 2 0 0 1 2 2v4a2 2 0 0 0 2 2h2"/>
+          <path d="M16 3h2a2 2 0 0 1 2 2v4a2 2 0 0 0 2 2 2 2 0 0 0-2 2v4a2 2 0 0 1-2 2h-2"/>
+        </svg>
+      </span>
+      <span class="brand-name">OpenCode Token Daily</span>
+    </div>
+
+    <nav class="topnav" id="nav">
+      <button class="nav-item active" data-page="overview" data-i18n="navOverview">概览</button>
+      <button class="nav-item" data-page="projects" data-i18n="navProjects">项目</button>
+      <button class="nav-item" data-page="models" data-i18n="navModels">模型</button>
+      <button class="nav-item" data-page="calendar" data-i18n="navCalendar">日历</button>
+      <button class="nav-item" data-page="settings" data-i18n="navSettings">设置</button>
+      <button class="nav-item" data-page="lab" data-i18n="navLab">实验室</button>
+    </nav>
+
+    <div class="top-actions">
+      <span class="updated" id="updatedAt"></span>
+      <button class="icon-button" id="refreshBtn" data-i18n-title="refreshTitle" title="刷新数据" aria-label="刷新数据">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+      </button>
+      <button class="account-button" id="profileBtn" data-i18n-title="settingsTitle" title="本地设置">
+        <span class="avatar avatar-sm" id="headerAvatar">?</span>
+        <span id="headerName">—</span>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="content">
+    <div class="page-head">
+      <h1 id="pageTitle">概览</h1>
+      <p class="page-sub" id="pageSubtitle">自首次使用以来的 Token 总览</p>
+    </div>
+
+    <div class="error-box" id="errorBox" style="display:none"></div>
+
+    <!-- ---------------- Overview ---------------- -->
+    <section class="page active" id="page-overview">
+      <div class="overview-card">
+        <div class="overview-main">
+          <div class="eyebrow" data-i18n="overviewEyebrow">累计消耗</div>
+          <div class="big-number"><span id="heroTotal">—</span><span class="big-unit">TOKENS</span></div>
+          <div class="exact" id="heroTotalExact"></div>
+        </div>
+        <div class="overview-facts">
+          <div class="fact"><span data-i18n="factFirst">首次使用</span><b id="heroFirst">—</b></div>
+          <div class="fact"><span data-i18n="factSessions">会话</span><b id="heroSessions">—</b></div>
+          <div class="fact"><span data-i18n="factMessages">消息</span><b id="heroMessages">—</b></div>
+          <div class="fact"><span data-i18n="factActiveDays">活跃天数</span><b id="heroDays">—</b></div>
+        </div>
+      </div>
+
+      <div class="section-head"><h2 data-i18n="panelRanges">时间范围</h2><span class="hint" data-i18n="rangesHint">滚动窗口 · 本机时间</span></div>
+      <div class="range-list" id="statsGrid">
+        <div class="range-row muted-loading" data-i18n="loading">加载中…</div>
+      </div>
+
+      <div class="section-head">
+        <h2 data-i18n="panelComposition">Token 构成</h2>
+        <span class="hint" id="costLabel">—</span>
+      </div>
+      <div class="panel composition-panel">
+        <div class="composition-body">
+          <div class="donut-wrap"><div class="stacked-bar" id="stackedBar"></div></div>
+          <div class="legend-list" id="composition"></div>
+        </div>
+      </div>
+
+      <div class="section-head">
+        <h2 data-i18n="panelTrend">用量趋势</h2>
+        <div class="segmented" id="trendRangeToggle">
+          <button class="seg" data-range="30" data-i18n="seg30d">30 天</button>
+          <button class="seg active" data-range="365" data-i18n="seg1y">1 年</button>
+        </div>
+      </div>
+      <div class="panel trend-panel">
+        <div class="trend-head"><span class="hint" data-i18n="trendHintLabel">每日 / 每周 Token 用量</span><span id="trendHint">—</span></div>
+        <div class="trend-chart" id="trend"></div>
+        <div class="trend-axis" id="trendAxis"></div>
+      </div>
+    </section>
+
+    <!-- ---------------- Projects ---------------- -->
+    <section class="page" id="page-projects">
+      <div class="section-head"><h2 data-i18n="panelProjects">项目</h2><span class="hint" id="projectCount">—</span></div>
+      <div class="panel table-panel">
+        <div class="table-wrap">
+          <table class="proj-table">
+            <colgroup><col class="c-rank"><col class="c-name"><col class="c-path"><col class="c-msg"><col class="c-tok"></colgroup>
+            <thead><tr>
+              <th>#</th><th data-i18n="thProject">项目</th><th data-i18n="thPath">路径</th>
+              <th data-i18n="thMessages">消息</th><th class="right">Token</th>
+            </tr></thead>
+            <tbody id="projects"><tr><td colspan="5" class="muted-loading" data-i18n="loading">加载中…</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------------- Models ---------------- -->
+    <section class="page" id="page-models">
+      <div class="section-head">
+        <h2 data-i18n="panelModels">模型用量排名</h2>
+        <div class="segmented" id="modelRangeToggle">
+          <button class="seg" data-range="30d" data-i18n="seg30d">30 天</button>
+          <button class="seg" data-range="180d" data-i18n="seg6mo">6 个月</button>
+          <button class="seg" data-range="1y" data-i18n="seg1y">1 年</button>
+          <button class="seg active" data-range="all" data-i18n="segAll">全部</button>
+        </div>
+      </div>
+      <p class="page-note" id="modelHint">—</p>
+      <div class="panel table-panel">
+        <div class="table-wrap">
+          <table class="proj-table">
+            <colgroup><col class="c-rank"><col class="c-name"><col class="c-path"><col class="c-msg"><col class="c-tok"></colgroup>
+            <thead><tr>
+              <th>#</th><th data-i18n="thModel">模型</th><th data-i18n="thProvider">提供方</th>
+              <th data-i18n="thMessages">消息</th><th class="right">Token</th>
+            </tr></thead>
+            <tbody id="models"><tr><td colspan="5" class="muted-loading" data-i18n="loading">加载中…</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------------- Calendar ---------------- -->
+    <section class="page" id="page-calendar">
+      <div class="section-head">
+        <h2 data-i18n="panelHeatmap">贡献日历</h2>
+        <div class="range-controls">
+          <span class="range-total" id="heatmapTotal"></span>
+          <div class="segmented" id="rangeToggle">
+            <button class="seg" data-range="30" data-i18n="seg30d">30 天</button>
+            <button class="seg active" data-range="365" data-i18n="seg1y">1 年</button>
+          </div>
+        </div>
+      </div>
+      <p class="page-note" data-i18n="heatmapHint">每日 Token 消耗 · 颜色越深用量越高</p>
+      <div class="panel">
+        <div class="heatmap-scroll"><div class="heatmap" id="heatmap"></div></div>
+        <div class="heatmap-bottom">
+          <span id="heatmapRangeLabel"></span>
+          <div class="legend-scale">
+            <span data-i18n="legendLess">少</span>
+            <i class="cell lvl0"></i><i class="cell lvl1"></i><i class="cell lvl2"></i><i class="cell lvl3"></i><i class="cell lvl4"></i>
+            <span data-i18n="legendMore">多</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------------- Settings ---------------- -->
+    <section class="page" id="page-settings">
+      <div class="settings-grid">
+        <div class="panel set-block">
+          <div class="set-title" data-i18n="appearance">外观</div>
+          <div class="set-row">
+            <span class="set-label" data-i18n="themeLabel">主题</span>
+            <div class="segmented" id="themeToggle">
+              <button class="seg" data-theme="light" data-i18n="themeLight">浅色</button>
+              <button class="seg" data-theme="dark" data-i18n="themeDark">深色</button>
+            </div>
+          </div>
+          <div class="set-row">
+            <span class="set-label" data-i18n="accentLabel">主题色</span>
+            <div class="swatches" id="accentPicker">
+              <button class="swatch" data-accent="coral" title="珊瑚橘" style="--sw:#d96842"></button>
+              <button class="swatch" data-accent="indigo" title="靛蓝" style="--sw:#5b63e8"></button>
+              <button class="swatch" data-accent="emerald" title="翡翠绿" style="--sw:#3fa05e"></button>
+              <button class="swatch" data-accent="violet" title="紫罗兰" style="--sw:#8b5cf6"></button>
+              <button class="swatch" data-accent="sky" title="天空蓝" style="--sw:#2f80ed"></button>
+              <button class="swatch" data-accent="rose" title="玫瑰" style="--sw:#e0557f"></button>
+            </div>
+          </div>
+          <div class="set-row">
+            <span class="set-label" data-i18n="langLabel">语言</span>
+            <select class="lang-select" id="langSelect" aria-label="Language / 语言">
+              <option value="zh-CN">简体中文</option>
+              <option value="zh-HK">繁體中文（香港）</option>
+              <option value="en">English</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="panel set-block account-block">
+          <div class="set-title" data-i18n="accountSection">本地账户</div>
+          <div class="avatar-setting">
+            <span class="avatar avatar-lg" id="settingsAvatar">?</span>
+            <div>
+              <label class="file-label"><span data-i18n="chooseImage">选择本地图片</span><input type="file" id="avatarInput" accept="image/png,image/jpeg,image/gif,image/webp"></label>
+              <button class="text-button" id="removeAvatar" data-i18n="removeAvatar">移除头像</button>
+              <p class="field-hint" data-i18n="avatarHint">仅保存在本机 · PNG / JPG / GIF / WebP · 最大 4 MB</p>
+            </div>
+          </div>
+          <div class="field">
+            <label for="usernameInput" data-i18n="usernameLabel">本地用户名</label>
+            <input type="text" id="usernameInput" maxlength="32" data-i18n-placeholder="usernamePlaceholder" placeholder="输入用户名">
+          </div>
+          <div class="set-actions">
+            <button class="button button-primary" id="saveProfile" data-i18n="save">保存</button>
+          </div>
+        </div>
+
+        <div class="panel set-block ach-block">
+          <div class="ach-head">
+            <div class="ach-head-text">
+              <div class="set-title" data-i18n="achSection">成就系统</div>
+              <p class="field-hint" data-i18n="achIntro">根据使用时间与 Token 消耗逐级点亮</p>
+            </div>
+            <div class="ach-summary">
+              <span class="ach-count" id="achCount">— / 20</span>
+              <div class="ach-progress"><i id="achBar" style="width:0%"></i></div>
+            </div>
+          </div>
+          <div class="ach-grid" id="achGrid"><span class="muted-loading" data-i18n="loading">加载中…</span></div>
+        </div>
+
+        <div class="panel set-block about-block">
+          <div class="set-title" data-i18n="aboutSection">关于与更新</div>
+          <div class="about-rows">
+            <div class="set-row">
+              <span class="set-label" data-i18n="currentVersion">当前版本</span>
+              <span class="ver-text" id="settingsVersion">—</span>
+            </div>
+            <div class="set-row">
+              <span class="set-label" data-i18n="updateLabel">检查更新</span>
+              <button class="button button-ghost" id="updateBtn" data-i18n="checkUpdate">检查更新</button>
+            </div>
+            <p class="update-result" id="updateResult"></p>
+            <p class="update-result" id="updateLinkWrap" style="display:none"><a id="updateLink" href="#" target="_blank" rel="noopener"></a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="page-lab">
+      <div class="section-head">
+        <h2 data-i18n="labTitle">云 OTD 实验室</h2>
+        <span class="hint" data-i18n="labHint">从 GitHub 拉取 · 本地安装</span>
+      </div>
+      <p class="field-hint lab-intro" data-i18n="labIntro">插件在你的机器上运行，启用前请确认来源可信。</p>
+      <div class="lab-status" id="labStatus"></div>
+      <div class="lab-grid" id="labGrid"></div>
+    </section>
+  </main>
+
+  <footer>
+    <span>OpenCode Token Daily · <span id="footerVersion">v1.0.1-20270101</span></span>
+    <span data-i18n="footerSource">数据源 ~/.local/share/opencode/opencode.db · 只读 · 本地计算</span>
+  </footer>
+</div>
+
+<div class="modal-overlay" id="announceModal" style="display:none">
+  <div class="modal announce">
+    <div class="modal-head">
+      <div class="modal-title" data-i18n="announceTitle">正式版发布公告</div>
+      <button class="close-button" id="announceClose" aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <p class="announce-lead" data-i18n="announceLead">v1.0.1-20270101 正式版现已发布 —— 首次提供三个版本</p>
+      <ul class="announce-list">
+        <li data-i18n="announce1">三个版本怎么选：Lite 只看用量，标准版功能完整，Ultra 内置「云 OTD 实验室」插件商店</li>
+        <li data-i18n="announce2">设置页就绪：主题、语言、成就与本地账户一站式管理</li>
+        <li data-i18n="announce3">成就系统：20 档四字成语成就，记录你的 Token 之旅</li>
+        <li data-i18n="announce4">UI 与动画全面强化：Material Design 3 风格，流畅自然</li>
+      </ul>
+    </div>
+    <div class="modal-foot">
+      <button class="button button-primary" id="announceOk" data-i18n="announceOk">知道了</button>
+    </div>
+  </div>
+</div>
+
+<div class="tooltip" id="tooltip" style="display:none"></div>
+<div class="toast" id="toast" style="display:none"></div>
+
+<div class="modal-overlay" id="labModal" style="display:none">
+  <div class="modal lab-confirm">
+    <div class="modal-head">
+      <div class="modal-title" id="labModalTitle"></div>
+      <button class="close-button" id="labModalClose" aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <p class="announce-lead" id="labModalLead"></p>
+      <p class="lab-warn" id="labModalWarn"></p>
+    </div>
+    <div class="modal-foot">
+      <button class="button" id="labModalCancel"></button>
+      <button class="button button-primary" id="labModalOk"></button>
+    </div>
+  </div>
+</div>
+<script src="/app.js"></script>
+</body>
+</html>

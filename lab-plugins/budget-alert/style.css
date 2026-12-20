@@ -1,0 +1,26 @@
+/* budget-alert plugin */
+.ba-value {
+  margin-left: auto;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--on-surface-variant);
+  font-variant-numeric: tabular-nums;
+}
+.ba-banner {
+  display: none;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+  padding: 14px 20px;
+  border-radius: 16px;
+  font-size: 14px;
+  font-weight: 600;
+  background: var(--secondary-container);
+  color: var(--on-secondary-container);
+  border: 1px solid var(--outline-variant);
+}
+.ba-banner.over {
+  background: color-mix(in srgb, var(--error) 14%, var(--surface-container));
+  color: var(--error);
+  border-color: color-mix(in srgb, var(--error) 40%, transparent);
+}

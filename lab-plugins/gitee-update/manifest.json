@@ -1,0 +1,16 @@
+{
+  "id": "gitee-update",
+  "version": "0.1.0",
+  "name": {
+    "zh-CN": "Gitee 更新源",
+    "zh-HK": "Gitee 更新源",
+    "en": "Gitee update source"
+  },
+  "description": {
+    "zh-CN": "为「检查更新」增加 Gitee 镜像源。GitHub 不可达时也能收到新版本提醒，大陆网络友好。",
+    "zh-HK": "為「檢查更新」增加 Gitee 鏡像源。GitHub 不可達時也能收到新版本提醒，大陸網絡友好。",
+    "en": "Adds a Gitee mirror as an update source — version checks still work when GitHub is unreachable."
+  },
+  "type": "frontend",
+  "entry": { "js": "main.js" }
+}

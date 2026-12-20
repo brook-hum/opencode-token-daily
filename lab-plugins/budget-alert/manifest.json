@@ -1,0 +1,16 @@
+{
+  "id": "budget-alert",
+  "version": "0.1.0",
+  "name": {
+    "zh-CN": "预算警戒线",
+    "zh-HK": "預算警戒線",
+    "en": "Budget alert"
+  },
+  "description": {
+    "zh-CN": "设定累计消费预算（美元），接近与超出时在概览页亮出警戒横幅。",
+    "zh-HK": "設定累計消費預算（美元），接近與超出時在概覽頁亮出警戒橫幅。",
+    "en": "Set a cumulative spend budget (USD) — a warning banner lights up on the Overview page when you get close."
+  },
+  "type": "frontend",
+  "entry": { "js": "main.js", "css": "style.css" }
+}
