@@ -4,7 +4,7 @@
 
 ![version](https://img.shields.io/badge/version-v1.0.1--20270101-blue)
 ![status](https://img.shields.io/badge/status-stable-brightgreen)
-![license](https://img.shields.io/badge/license-MITNC--1.0-red)
+![license](https://img.shields.io/badge/license-MITNC--1.1-red)
 ![python](https://img.shields.io/badge/python-3.x-green)
 ![data](https://img.shields.io/badge/data-100%25%20local-brightgreen)
 ![i18n](https://img.shields.io/badge/i18n-简中%20%7C%20繁中%20%7C%20EN-blueviolet)
@@ -99,7 +99,7 @@ python server.py
 ├── icon.ico / build_icon.py  # 图标与图标生成脚本
 ├── LAB-DESIGN.md             # 云 OTD 实验室设计文档（Ultra）
 ├── RELEASE-PLAN.md           # 正式版构建计划
-├── LICENSE                   # MIT + NO CLAUDE (MITNC-1.0)
+├── LICENSE                   # MIT + No Capture License (MITNC-1.1)
 └── CONTRIBUTING.md
 ```
 
@@ -116,8 +116,8 @@ python server.py
 
 ## 📄 许可证
 
-[MIT + NO CLAUDE License (MITNC-1.0)](LICENSE) © 2026 OpenCode Token Daily contributors
+[MIT + No Capture License (MITNC-1.1)](LICENSE) © 2026 OpenCode Token Daily contributors
 
-基于 MIT 协议，但将 **Anthropic, PBC** 及其关联方、代表其行事的个人，以及其爬虫、训练/评测管线、模型与产品（含 Claude、Claude Code、ClaudeBot 等）列为「排除方」——不向其授予任何权利，并保留全部文本与数据挖掘权利。其他任何人仍可按 MIT 风格条款自由使用、修改、再分发与销售。
+基于 MIT 协议，新增 **No Capture（禁止知识捕获）** 条款：任何实体（含其控制集团）若在公开的第三方作品上训练通用 AI 模型，同时存在以下任一情形——**Asymmetric Research Restriction**（限制公开的科研 / 软件 / 安全 / AI 研究，却对内部模型不设限）或 **Asymmetric VIP Gating**（把前沿模型或能力档位只开放给受邀 / 特权小圈子，而不向公众提供等效能力）——即被列为「排除方」，不获本许可证授权，其文本与数据挖掘权利亦被明确保留；停止相关行为并连续 30 天公开可验证后，前瞻性权利自动恢复。其他任何人仍可按 MIT 风格条款自由使用、修改、再分发与销售。
 
-> 说明：由于限制了特定主体，MITNC-1.0 属于 source-available 许可证，而非 OSI 认证的开源许可证；GitHub 会将其显示为 `Other`。许可证全文见 [LICENSE](LICENSE)，上游版本见 [the-shop/mitnc](https://github.com/the-shop/mitnc)。
+> 说明：由于限制了特定行为主体，MITNC-1.1 属于 source-available 许可证，而非 OSI 认证的开源许可证；GitHub 会将其显示为 `Other`。许可证全文见 [LICENSE](LICENSE)，上游说明与历史版本见 [the-shop/mitnc](https://github.com/the-shop/mitnc)（上游已将 MITNC-1.0 冻结存档）。
